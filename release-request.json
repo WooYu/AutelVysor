@@ -1,22 +1,22 @@
 {
-  "tag_name": "v0.10.14",
-  "name": "Autel Vysor v0.10.14",
-  "source_commit": "407f2960ad5d0654e618b4f7f9649270a644e94d",
-  "source_run_id": 40833684537,
-  "artifact_id": 12880495143,
-  "manifest_sha256": "d1cc30fefb3e434a6dfd17a54f82b932a919d419e65f795961c91ef8664a8d79",
+  "tag_name": "v0.10.15",
+  "name": "Autel Vysor v0.10.15",
+  "source_commit": "3e892a698cd1de79cc17090cb688e5c7fb73d6a4",
+  "source_run_id": 46200946992,
+  "artifact_id": 15285985135,
+  "manifest_sha256": "18114af067a2365a4e3f10a7b9181918ad3092ec9312d155667ad09684284abd",
   "files": [
     {
-      "source": "AutelVysor-v0.10.14-windows-x64.zip",
-      "name": "AutelVysor-v0.10.14-windows-x64.zip",
-      "sha256": "eeab0a1d77cd2d576e90f90ff69da3919a8e331b8c3d406c4c0f0ab4c048cc0a"
+      "source": "AutelVysor-v0.10.15-windows-x64.zip",
+      "name": "AutelVysor-v0.10.15-windows-x64.zip",
+      "sha256": "e1dd5d73d362da94953eeadd579683187ba8a1a6d173a08c1daed4607e957005"
     },
     {
       "source": "AutelVysor-Setup.exe",
-      "name": "AutelVysor-v0.10.14-Setup.exe",
-      "sha256": "586b9d05fa852a315c0e4968da87048f39cb79e3d9ce9657c4fd1f9376cb1ef6"
+      "name": "AutelVysor-v0.10.15-Setup.exe",
+      "sha256": "08d80e29661f2cbddccff60a68d8efd09a160b4ee4edc6239258357d2b61ff5f"
     }
   ],
-  "notes": "## 本次更新\n\n- 优化左侧工具栏布局和分组，收起时使用图标恢复。\n- 改进设备标签关闭图标，支持关闭未选中的设备标签。\n- 新增可选的 Text (SDK) 键盘模式，供旧设备字符输入问题排查。\n\n## 验证与限制\n\n- Windows CI 回归、程序自检和安装包、便携包构建通过；发布过程校验来源及 SHA-256。\n- 键盘模式尚未进行实机验收，不能保证解决 Android 7 输入问题。电脑中文输入法仍需使用侧栏文本输入及粘贴功能。\n- 本版未使用可信数字签名。\n",
+  "notes": "## 本次更新\n\n- #16：主界面、设备调试和批量 APK 安装支持 adb install -r -d 降级请求；Android 仍拒绝时显示原始错误及系统策略限制，不通过卸载应用清除数据。\n- #15：Open sessions 列表与顶部设备标签常显关闭按钮，可关闭未选中的会话。\n- #14：新增 Turn phone screen on，在保持投屏的同时请求点亮手机屏幕；旧版 Android 使用只唤醒、不切换电源的按键。\n- 修复新版 .NET SDK 单文件打包遗漏 ADB/scrcpy 工具链的问题。\n\n## 验证与限制\n\n- Windows CI 全部回归、打包程序自检及安装包/便携包构建通过，包括跨进程屏幕点亮快捷键测试。\n- 发布前校验构建来源、文件 SHA-256/大小及便携包内 EXE 一致性。\n- 手机面板实际恢复和具体设备上的 APK 降级仍需真机验收；Android 可能禁止非调试版应用降级。scrcpy 原生拖放安装仍由 scrcpy 管理。\n- 本版未使用可信数字签名。\n",
   "request_revision": 1
 }
