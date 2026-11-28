@@ -77,6 +77,10 @@ internal static partial class Program
                 ("Capture video controls handle selection and codec failure", CaptureVideoLifecycle),
                 ("Left tools preserve full-height Fit and fullscreen recovery", LeftToolsLayout),
                 ("Each device tab closes its own session", SessionTabCloseButtons),
+                ("APK installation requests downgrade and preserves Android rejection", ApkDowngrade),
+                ("Session list close buttons close inactive and final sessions", SessionListCloseButtons),
+                ("Screen recovery sends the scrcpy screen-on shortcut", ScreenRecovery),
+                ("Screen recovery reports unavailable mirrors and legacy wake uses no toggle", ScreenRecoveryGuard),
                 ("Dark selections remain readable without keyboard focus", DarkSelection),
                 ("Minimum window layouts keep controls aligned", MinimumWindowLayouts),
                 ("Test directory cleanup retries transient Windows locks", TestDirectoryCleanupRetries)
@@ -716,6 +720,9 @@ internal static partial class Program
             }
             if ((message == 0x0100 || message == 0x0104) && wParam.ToInt32() == 0x56 && (GetKeyState(0x12) & 0x8000) != 0)
                 PublishNativeText("native-paste", Clipboard.GetText());
+            if ((message == 0x0100 || message == 0x0104) && wParam.ToInt32() == 0x4F
+                && (GetKeyState(0x12) & 0x8000) != 0 && (GetKeyState(0x10) & 0x8000) != 0)
+                PublishNativeText("native-screen-on", "requested");
             if (message == 0x0010) // WM_CLOSE: simulate scrcpy flushing MP4
             {
                 File.WriteAllText(State("record-finalized"), "closed normally");
@@ -774,6 +781,17 @@ internal static partial class Program
         }
         if (TryDebugAppFileAdb(args) is int debugExitCode) return debugExitCode;
         if (TryLogUiAdb(args) is int logExitCode) return logExitCode;
+        if (args.Contains("install"))
+        {
+            File.WriteAllLines(State("install-args"), args);
+            if (!args.Contains("-r") || !args.Contains("-d"))
+            { Console.Error.WriteLine("Failure [INSTALL_FAILED_VERSION_DOWNGRADE]"); return 1; }
+            if (File.Exists(State("reject-downgrade")))
+            { Console.Error.WriteLine("Failure [INSTALL_FAILED_VERSION_DOWNGRADE: policy rejection]"); return 0; }
+            Console.WriteLine("Success");
+            return 0;
+        }
+
         if (args[0] == "devices")
         {
             Console.WriteLine("List of devices attached");

@@ -602,6 +602,20 @@ public partial class MirrorSessionControl : UserControl, IDisposable
     private async void VolumeUp_Click(object sender, RoutedEventArgs e) => await ExecuteKeyAsync(24);
     private async void Power_Click(object sender, RoutedEventArgs e) => await ExecuteKeyAsync(26);
 
+    private async void ScreenOn_Click(object sender, RoutedEventArgs e)
+    {
+        if (_device.ApiLevel is >= 21 or 0)
+        {
+            StatusText.Text = ScrcpyHost.TurnDeviceScreenOn()
+                ? "Phone screen-on request sent · mirroring continues."
+                : "Screen-on request was not sent. Activate this mirror tab, release modifier keys and try again.";
+        }
+        else
+        {
+            await ExecuteKeyAsync(224); // KEYCODE_WAKEUP, never toggle a lit screen off.
+        }
+    }
+
     private async void Restart_Click(object sender, RoutedEventArgs e)
     {
         try { await RestartAsync(); }

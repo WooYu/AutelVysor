@@ -181,8 +181,11 @@ public sealed class AndroidBridge(string adbPath)
 
     public async Task<string> InstallAsync(string serial, string apkPath, CancellationToken ct = default)
     {
-        var result = await RunAsync(["-s", serial, "install", "-r", apkPath], ct: ct);
-        EnsureSuccess(result, "APK installation failed.", "failure", "failed", "error");
+        var result = await RunAsync(["-s", serial, "install", "-r", "-d", apkPath], ct: ct);
+        var message = (result.Output + result.Error).Contains("INSTALL_FAILED_VERSION_DOWNGRADE", StringComparison.OrdinalIgnoreCase)
+            ? "Android rejected the downgrade even with -d. Production/non-debuggable apps or device policy may prohibit it. App data has not been uninstalled."
+            : "APK installation failed.";
+        EnsureSuccess(result, message, "failure", "failed", "error");
         return (result.Output + result.Error).Trim();
     }
 

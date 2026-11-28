@@ -44,6 +44,7 @@
             <Button Style="{StaticResource SessionIconButton}" Click="VolumeUp_Click" Content="&#xE995;" ToolTip="Volume up" AutomationProperties.Name="Volume up"/>
             <Button Style="{StaticResource SessionIconButton}" Click="Power_Click" Content="&#xE7E8;" ToolTip="Power" AutomationProperties.Name="Power"/>
           </UniformGrid>
+          <Button x:Name="ScreenOnButton" Click="ScreenOn_Click" Focusable="False" Content="Turn phone screen on" ToolTip="Restore the physical phone display while keeping mirroring active."/>
           <TextBlock Text="电脑输入法 / PC text" FontWeight="SemiBold" Margin="2,8,0,5"/>
           <TextBox x:Name="AndroidTextBox" Background="#1C201E" Foreground="#E5E7EB" BorderBrush="#404A45" CaretBrush="White"
                    MinHeight="32" Padding="6,5" PreviewKeyDown="AndroidTextBox_PreviewKeyDown" ToolTip="Use the computer input method here. Press Enter to send to the selected phone field."/>

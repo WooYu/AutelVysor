@@ -2,7 +2,15 @@
 
 Windows Android mirror/control client for **Android 4.4 (API 19) and newer**.
 
-Current source version: **0.10.14**
+Current source version: **0.10.15**
+
+## v0.10.15 issue fixes
+
+- **#14:** Use **Turn phone screen on** in Current device to restore the physical display while mirroring continues. For later sessions, disable **Turn Android screen off while mirroring** if you want the phone display to stay on. The screen-on action uses scrcpy's dedicated display shortcut, rather than changing Android brightness settings.
+- **#15:** Close buttons remain visible both in **Open sessions** and the device tabs; each closes its own session.
+- **#16:** APK installation from the main tools, Device Debug and batch operations requests `adb install -r -d`. Android can still reject downgrades of production/non-debuggable apps or because of device policy; the original error is shown. The app does not uninstall existing data to bypass restrictions. Native scrcpy drag-and-drop remains managed by scrcpy.
+
+Automated coverage uses simulated ADB and a real child HWND. Physical panel recovery and APK acceptance still require real devices.
 
 ## Desktop interaction improvements
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.15
+
+- #14: Add an always-visible Turn phone screen on action using scrcpy MOD+Shift+O; legacy mirrors use the wake-only key. Mirroring continues.
+- #15: Keep per-session close actions visible in Open sessions as well as device tabs, including inactive sessions.
+- #16: Request APK replacement/downgrade with adb install -r -d across main, debug and batch installs. Preserve Android rejection diagnostics and explain policy restrictions; never uninstall app data to bypass them.
+- Add process-boundary downgrade tests, sidebar close tests and native screen-on shortcut coverage. Physical device acceptance remains pending.
+
 ## 0.10.14
 
 - Clarify sidebar hierarchy, keep common device and text controls accessible, and replace the collapsed Tools label with an icon.

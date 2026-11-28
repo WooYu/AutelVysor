@@ -116,9 +116,22 @@
             <Expander x:Name="DeviceSection" Header="Devices" IsExpanded="True">
               <StackPanel Margin="0,8,0,0">
                 <TextBlock Text="Open sessions" FontWeight="SemiBold" Margin="0,2,0,5"/>
-                <ListBox x:Name="SessionList" DisplayMemberPath="Title" MaxHeight="135" Background="#242826" Foreground="White"
+                <ListBox x:Name="SessionList" MaxHeight="135" Background="#242826" Foreground="White"
                          BorderBrush="#404A45" SelectionChanged="SessionList_SelectionChanged" Margin="0,0,0,10"
-                         ItemContainerStyle="{StaticResource DarkListItemStyle}"/>
+                         ItemContainerStyle="{StaticResource DarkListItemStyle}" HorizontalContentAlignment="Stretch"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate>
+                      <DockPanel LastChildFill="True">
+                        <Button DockPanel.Dock="Right" Content="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="10"
+                                Width="28" Height="28" Padding="0" Margin="8,0,0,0" Focusable="False"
+                                ToolTip="Close session" AutomationProperties.Name="{Binding Title, StringFormat=Close {0}}"
+                                Click="SessionListClose_Click"/>
+                        <TextBlock Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                      </DockPanel>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
                 <TextBlock Text="Available devices" FontWeight="SemiBold" Margin="0,0,0,5"/>
           <ListBox MaxHeight="210" x:Name="DeviceList"
                    Margin="0,0,0,8"

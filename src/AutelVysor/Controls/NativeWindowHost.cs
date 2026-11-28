@@ -45,6 +45,13 @@ public sealed class NativeWindowHost : HwndHost
 
     /// <summary>Explicit scrcpy MOD+V paste; the caller has placed its text on the PC clipboard.</summary>
     public bool PasteClipboard()
+        => SendScrcpyShortcut(0x56);
+
+    /// <summary>scrcpy MOD+Shift+O restores the physical panel without ending mirroring.</summary>
+    public bool TurnDeviceScreenOn()
+        => SendScrcpyShortcut(0x4F, shift: true);
+
+    private bool SendScrcpyShortcut(ushort keyCode, bool shift = false)
     {
         if (!HasChild || _hostHwnd == IntPtr.Zero || !IsWindow(_childHwnd)
             || !IsWindowVisible(_hostHwnd) || !IsWindowVisible(_childHwnd)
@@ -53,12 +60,15 @@ public sealed class NativeWindowHost : HwndHost
         foreach (var key in new[] { 0x10, 0x11, 0x12, 0x5B, 0x5C })
             if ((GetAsyncKeyState(key) & 0x8000) != 0) return false;
         if (!FocusEmbeddedWindow()) return false;
-        // scrcpy's default shortcut modifier is left Alt. MOD+V explicitly
-        // synchronizes and pastes even if clipboard autosync is disabled.
-        var keys = new[] { KeyInput(0xA4, false), KeyInput(0x56, false), KeyInput(0x56, true), KeyInput(0xA4, true) };
+        // scrcpy's default shortcut modifier is left Alt.
+        var keys = shift
+            ? new[] { KeyInput(0xA4, false), KeyInput(0xA0, false), KeyInput(keyCode, false), KeyInput(keyCode, true), KeyInput(0xA0, true), KeyInput(0xA4, true) }
+            : new[] { KeyInput(0xA4, false), KeyInput(keyCode, false), KeyInput(keyCode, true), KeyInput(0xA4, true) };
         if (SendInput((uint)keys.Length, keys, Marshal.SizeOf<NativeInput>()) == keys.Length) return true;
         // A partial SendInput must not leave the synthetic modifier held.
-        var release = new[] { KeyInput(0x56, true), KeyInput(0xA4, true) };
+        var release = shift
+            ? new[] { KeyInput(keyCode, true), KeyInput(0xA0, true), KeyInput(0xA4, true) }
+            : new[] { KeyInput(keyCode, true), KeyInput(0xA4, true) };
         SendInput((uint)release.Length, release, Marshal.SizeOf<NativeInput>());
         return false;
     }

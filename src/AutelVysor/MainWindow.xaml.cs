@@ -365,6 +365,12 @@ public partial class MainWindow : Window
             SessionTabs.SelectedItem = choice.Tab;
     }
 
+    private void SessionListClose_Click(object sender, RoutedEventArgs e)
+    {
+        e.Handled = true;
+        if (sender is Button { DataContext: SessionChoice choice }) CloseSession(choice.Tab);
+    }
+
     private void SetSidebarHidden(bool hidden)
     {
         if (hidden && !_sidebarHidden && SidebarColumn.ActualWidth > 44) _sidebarWidth = SidebarColumn.ActualWidth;
