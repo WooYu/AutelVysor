@@ -2,6 +2,8 @@
 
 ## 0.10.15
 
+- Keep bundled ADB/scrcpy tools outside the single-file application so newer SDKs copy the complete toolchain into release packages.
+
 - #14: Add an always-visible Turn phone screen on action using scrcpy MOD+Shift+O; legacy mirrors use the wake-only key. Mirroring continues.
 - #15: Keep per-session close actions visible in Open sessions as well as device tabs, including inactive sessions.
 - #16: Request APK replacement/downgrade with adb install -r -d across main, debug and batch installs. Preserve Android rejection diagnostics and explain policy restrictions; never uninstall app data to bypass them.
